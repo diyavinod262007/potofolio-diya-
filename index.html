@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diya | AI Researcher & Premium Shop</title>
+</head>
+<body>
+  <nav>
+    <div class="nav-links" style="flex: 1; display: flex; gap: 32px; justify-content: center;">
+      <a href="#portfolio">Home</a>
+      <a href="#shop">Shop</a>
+    </div>
+    <div class="cart-icon" id="cart-toggle" style="display: flex; align-items: center; gap: 8px;">
+      <span class="display-font">Cart</span>
+      <span class="cart-count" id="cart-count">0</span>
+    </div>
+  </nav>
+
+  <main>
+    <section id="portfolio" class="section container" style="display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 140px;">
+      <div class="animate-in" style="display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 800px;">
+        <h1 class="display-font" style="font-size: 32px; font-weight: 800; color: var(--accent-secondary); margin-bottom: 32px; letter-spacing: 0.2em;">DIYA VINOD</h1>
+        <p style="font-size: 20px; color: var(--text-secondary); margin-bottom: 24px;">
+          Currently pursuing my B.Sc. in AI & Machine Learning at Kristu Jayanti University, I am dedicated to building intelligent systems that solve actual, real-time problems.
+        </p>
+        <p style="font-size: 18px; color: var(--text-primary); line-height: 1.8;">
+          Whether it’s optimizing workflows or creating predictive models, my goal is to bridge the gap between complex algorithms and user-centric solutions. I’m constantly exploring how ML can make an immediate impact on how we live and work.
+        </p>
+      </div>
+    </section>
+
+    <section id="shop" class="section container">
+      <div class="category-container">
+        <span class="category-chip" style="cursor: pointer;" data-target="aura-body-wash">Personal Care</span>
+        <span class="category-chip" style="cursor: pointer;" data-target="radiance-face-wash">Skin Care</span>
+        <span class="category-chip" style="cursor: pointer;" data-target="stud-earrings">Jewellery</span>
+        <span class="category-chip" style="cursor: pointer;" data-target="velvety-primer">Makeup Set</span>
+      </div>
+      
+      <div class="product-grid" id="product-grid">
+        <!-- Products will be injected by JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-drawer" id="cart-drawer">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h3 style="font-size: 24px;">Your Cart</h3>
+      <button id="close-cart" style="background: none; border: none; color: var(--text-primary); cursor: pointer; font-size: 24px;">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items" style="margin-top: 24px;">
+      <!-- Cart items will be injected by JavaScript -->
+    </div>
+    <div style="padding-top: 24px; border-top: 1px solid var(--glass-border); margin-top: auto;">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 24px;">
+        <span style="color: var(--text-secondary);">Total</span>
+        <span class="display-font" id="cart-total" style="font-size: 20px;">$0.00</span>
+      </div>
+      <button class="btn btn-primary" id="checkout-btn" style="width: 100%;">Checkout Now</button>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div class="modal-overlay" id="payment-modal">
+    <div class="glass glass-card modal-content animate-in">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <h3 class="display-font">Payment Details</h3>
+        <button class="close-modal" id="close-payment">&times;</button>
+      </div>
+      
+      <div class="payment-methods">
+        <label class="payment-option">
+          <input type="radio" name="payment" value="upi" checked>
+          <div class="payment-card-ui">
+            <i class="fas fa-mobile-alt"></i>
+            <span>UPI (PhonePe / GPay)</span>
+          </div>
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="payment" value="card">
+          <div class="payment-card-ui">
+            <i class="fas fa-credit-card"></i>
+            <span>Debit / Credit Card</span>
+          </div>
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="payment" value="netbanking">
+          <div class="payment-card-ui">
+            <i class="fas fa-university"></i>
+            <span>Net Banking</span>
+          </div>
+        </label>
+      </div>
+
+      <div style="margin-top: 32px;">
+        <button class="btn btn-primary" id="confirm-payment" style="width: 100%;">Confirm Payment (₹<span id="payment-total">0</span>)</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="glass">
+    <div class="container footer-content">
+      <div class="footer-section description">
+        <h3 class="display-font">DIYA VINOD</h3>
+        <p>Premium aesthetics combined with AI-driven products. We believe in quality, elegance, and the power of intelligent lifestyle solutions.</p>
+      </div>
+      
+      <div class="footer-section contact">
+        <h4>Contact Us</h4>
+        <p><a href="tel:8714984209" class="contact-link"><i class="fas fa-phone"></i> 8714984209</a></p>
+        <p><a href="mailto:diyavinod305@gmail.com" class="contact-link"><i class="fas fa-envelope"></i> diyavinod305@gmail.com</a></p>
+      </div>
+      
+      <div class="footer-section feedback">
+        <h4>Feedback</h4>
+        <form id="feedback-form">
+          <input type="email" placeholder="Your Email" required>
+          <textarea placeholder="Your Feedback" rows="3" required></textarea>
+          <button type="submit" class="btn btn-primary btn-sm">Send Feedback</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 DIYA VINOD. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
