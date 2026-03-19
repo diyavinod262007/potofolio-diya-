@@ -22,22 +22,19 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', db: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected' });
 });
 
-// Connect to MongoDB & start server
-const MONGODB_URI = process.env.MONGODB_URI;
-if (!MONGODB_URI) {
-  console.error('ERROR: MONGODB_URI is not set in .env file.');
-  console.error('Please copy server/.env.example to server/.env and add your MongoDB Atlas connection string.');
-  process.exit(1);
+if (process.env.NODE_ENV !== 'production' && MONGODB_URI) {
+  mongoose.connect(MONGODB_URI)
+    .then(() => {
+      console.log('✅ Connected to MongoDB Atlas');
+      app.listen(PORT, () => {
+        console.log(`🚀 Server running at http://localhost:${PORT}`);
+      });
+    })
+    .catch(err => {
+      console.error('❌ MongoDB connection failed:', err.message);
+    });
+} else if (MONGODB_URI) {
+  mongoose.connect(MONGODB_URI);
 }
 
-mongoose.connect(MONGODB_URI)
-  .then(() => {
-    console.log('✅ Connected to MongoDB Atlas');
-    app.listen(PORT, () => {
-      console.log(`🚀 Server running at http://localhost:${PORT}`);
-    });
-  })
-  .catch(err => {
-    console.error('❌ MongoDB connection failed:', err.message);
-    process.exit(1);
-  });
+module.exports = app;
